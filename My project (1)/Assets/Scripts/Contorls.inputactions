@@ -1,0 +1,34 @@
+{
+    "name": "Contorls",
+    "maps": [
+        {
+            "name": "Player",
+            "id": "d73aaa2c-96cc-41d1-9d1c-20cfd8e27644",
+            "actions": [
+                {
+                    "name": "Move",
+                    "type": "Value",
+                    "id": "a6b0213f-be69-4eab-a80a-1eb6bd9c1f55",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "dd9204de-66d9-4972-9d47-0d11a83e607e",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

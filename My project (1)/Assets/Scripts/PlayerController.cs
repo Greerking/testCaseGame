@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IDataPersistance
 {
     [SerializeField] private InputActionReference moveActionToUse;
     [SerializeField] private float moveSpeed;
@@ -35,5 +35,15 @@ public class PlayerController : MonoBehaviour
         {
             characterVisual.transform.localScale = new Vector3(-1, 1, 1);
         }
+    }
+
+    public void LoadData(GameData gameData)
+    {
+        this.transform.position = gameData.playerPosition;
+    }
+
+    public void SaveData(GameData gameData)
+    {
+        gameData.playerPosition = this.transform.position;
     }
 }

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Shoot : MonoBehaviour
+public class Shoot : MonoBehaviour, IDataPersistance
 {
     public GameObject projectilePrefab;
     public Transform firePoint;
@@ -33,6 +33,16 @@ public class Shoot : MonoBehaviour
             proj.GetComponent<ProjectileBehavior>().direction = Vector2.right;
         }
 
+    }
+
+    public void LoadData(GameData data)
+    {
+        this.ammo = data.ammo_count;
+
+    }
+    public void SaveData(GameData data)
+    {
+        data.ammo_count = this.ammo;
     }
 }
 

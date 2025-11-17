@@ -4,7 +4,7 @@ using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, IDataPersistance
 {
 
     public int maxHealth = 100;
@@ -12,7 +12,7 @@ public class PlayerHealth : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        currentHealth = maxHealth;
+        
     }
 
     // Update is called once per frame
@@ -50,4 +50,13 @@ public class PlayerHealth : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    public void LoadData(GameData data)
+    {
+        this.currentHealth = data.playerHealth;
+    }
+
+    public void SaveData(GameData data)
+    {
+        data.playerHealth = this.currentHealth;
+    }
 }

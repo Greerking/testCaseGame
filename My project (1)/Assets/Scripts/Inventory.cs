@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Inventory : MonoBehaviour
+public class Inventory : MonoBehaviour, IDataPersistance
 {
     public int maxSlots = 20;
 
-    public Dictionary<ItemData, int> items = new Dictionary<ItemData, int>();
+    public SerDictionary<ItemData, int> items = new SerDictionary<ItemData, int>();
 
     public bool AddItem(ItemData item, int amount = 1)
     {
@@ -47,6 +47,20 @@ public class Inventory : MonoBehaviour
         if (items.ContainsKey(item))
             return items[item];
         return 0;
+    }
+
+    public void LoadData(GameData gameData)
+    {
+        gameData.items = this.items;
+    }
+
+    public void SaveData(GameData gameData)
+    {
+/*        foreach (ItemData item in gameData.items.Keys)
+        {
+            Debug.Log($"{item.itemName}");
+        }*/
+        this.items = gameData.items;
     }
 }
 

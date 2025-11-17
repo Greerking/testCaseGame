@@ -5,12 +5,23 @@ using UnityEngine.UI;
 
 
 
-public class PlayerHPbar : MonoBehaviour
+public class PlayerHPbar : MonoBehaviour, IDataPersistance
 {
     public GameObject player;
     public Slider healthSlider;
     public int maxHealth = 100;
     public int currentHealth;
+
+    public void LoadData(GameData data)
+    {
+        this.currentHealth = data.playerHealthBar;
+    }
+
+    public void SaveData(GameData data)
+    {
+        data.playerHealthBar = this.currentHealth;
+    }
+
     // Start is called before the first frame update
     void Start()
     {
